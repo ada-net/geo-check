@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><title>Test: JavaScript-Inhalte</title></head>
+<body>
+  <main>
+    <h1>Testseite für JavaScript-Inhalte</h1>
+    <p>Dieser Absatz steht direkt im HTML und ist für jeden Crawler sofort lesbar.</p>
+    <p>Auch dieser zweite Absatz wird vom Server ausgeliefert und braucht kein JavaScript.</p>
+    <p><img src="bild.jpg" alt="Beispielbild"><noscript><img src="bild.jpg" alt="Beispielbild"></noscript> Dieser Absatz enthält ein Bild mit noscript-Fallback und steht direkt im HTML.</p>
+    <div id="app"></div>
+  </main>
+  <script>
+    document.getElementById('app').innerHTML =
+      '<p>Dieser Absatz wird erst im Browser per JavaScript erzeugt und fehlt im rohen HTML.</p>' +
+      '<p>Auch dieser Text entsteht nur durch ein Skript und ist für KI-Crawler unsichtbar.</p>';
+  </script>
+</body>
+</html>

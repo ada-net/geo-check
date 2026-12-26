@@ -1,0 +1,29 @@
+# Local Claude settings
+.claude/
+
+# Settings of the design review tool
+.impeccable/
+
+# Credentials and keys
+.env*
+*.key
+*.pem
+
+# Dependencies and system files
+node_modules/
+.DS_Store
+
+# Exports from the extension (real check results)
+*.csv
+!tests/fixtures/**/*.csv
+
+# Private working notes: never part of this repository
+notizen/
+*.local.md
+Konzept*
+Projektverlauf*
+Projektdokumentation*
+docs/superpowers/
+
+# Personal screenshots
+Screenshot*.png

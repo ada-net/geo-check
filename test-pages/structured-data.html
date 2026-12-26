@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Test: Strukturierte Daten</title>
+  <meta name="author" content="Erika Musterfrau">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Beispielartikel","author":{"@type":"Person","name":"Erika Musterfrau"},"datePublished":"2024-01-15","dateModified":"2024-02-01"}
+  </script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity": [ }
+  </script>
+</head>
+<body>
+  <article>
+    <h1>Beispielartikel</h1>
+    <p>Laut <a href="https://www.example.org/studie">einer Studie</a> ist dieser Text ein gutes Beispiel.</p>
+    <div itemscope itemtype="https://schema.org/Product">
+      <span itemprop="name">Beispielprodukt</span>
+    </div>
+  </article>
+  <script>
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Beispiel GmbH' });
+    document.head.append(script);
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Test: Headings</title>
+  <style>
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <h1>Beispiel GmbH – Testseite für Headings</h1>
+  <h2>Leistungen</h2>
+  <h4>Sprung direkt auf H4</h4>
+  <h3></h3>
+  <h2 style="display:none">Verstecktes Heading</h2>
+  <h2 class="sr-only">Nur für Screenreader</h2>
+  <details>
+    <summary>Mehr anzeigen</summary>
+    <h3>Eingeklapptes Heading</h3>
+  </details>
+  <button type="button" aria-expanded="false" aria-controls="panel-1">Akkordeon öffnen</button>
+  <div id="panel-1" hidden>
+    <h3>Heading im Akkordeon</h3>
+  </div>
+  <h1>Zweite H1</h1>
+  <div id="js-target"></div>
+  <script>
+    const heading = document.createElement('h2');
+    heading.textContent = 'Per JavaScript eingefügtes Heading';
+    document.getElementById('js-target').append(heading);
+  </script>
+</body>
+</html>

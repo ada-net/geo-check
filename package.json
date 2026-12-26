@@ -1,0 +1,18 @@
+{
+  "name": "geo-check-extension",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that shows how AI crawlers and AI systems see a web page (GEO).",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"tests/unit/**/*.test.js\"",
+    "test:e2e": "node --test \"tests/e2e/**/*.e2e.test.js\"",
+    "privacy-scan": "node scripts/privacy-scan.js",
+    "serve": "node tests/e2e/server.js",
+    "screenshots": "node scripts/screenshots.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.0"
+  }
+}

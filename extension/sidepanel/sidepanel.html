@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="extName"></title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <script type="module" src="sidepanel.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <button id="check-btn" class="primary">
+      <span class="spinner" aria-hidden="true"></span>
+      <span class="btn-label" data-i18n="ui_checkPage"></span>
+    </button>
+    <div class="secondary">
+      <button id="csv-btn" class="ghost" disabled>
+        <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M8 2.5v7.5M4.75 6.75L8 10l3.25-3.25M3 13.25h10"/>
+        </svg>
+        <span data-i18n="ui_exportCsv"></span>
+      </button>
+      <label class="switch">
+        <input type="checkbox" id="marks-toggle" role="switch" checked>
+        <span class="track" aria-hidden="true"></span>
+        <span data-i18n="ui_showMarks"></span>
+      </label>
+      <button id="settings-btn" class="ghost" type="button">
+        <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <circle cx="8" cy="8" r="2.25"/>
+          <path d="M8 1.75v1.5M8 12.75v1.5M1.75 8h1.5M12.75 8h1.5M3.6 3.6l1.06 1.06M11.34 11.34l1.06 1.06M3.6 12.4l1.06-1.06M11.34 4.66l1.06-1.06"/>
+        </svg>
+        <span data-i18n="ui_settings"></span>
+      </button>
+    </div>
+  </header>
+  <div id="checked-url" class="page-head" hidden>
+    <div class="domain-row">
+      <strong class="domain"></strong>
+      <span class="cf-badge" data-i18n="ui_cloudflareBadge" hidden></span>
+    </div>
+    <span class="path"></span>
+  </div>
+  <div id="summary" class="summary" hidden></div>
+  <div id="stale" class="banner" role="status" aria-live="polite" hidden>
+    <span data-i18n="ui_stale"></span>
+    <button id="recheck-btn" data-i18n="ui_recheck"></button>
+  </div>
+  <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+  <ol id="intro" class="steps">
+    <li data-i18n="ui_step1"></li>
+    <li data-i18n="ui_step2"></li>
+    <li data-i18n="ui_step3"></li>
+  </ol>
+  <main id="results"></main>
+  <p id="access-hint" class="hint" data-i18n="ui_accessHint"></p>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><title>Test: Microdata</title></head>
+<body>
+  <h1>Microdata mit verschachteltem Element</h1>
+  <div itemscope itemtype="https://schema.org/Product">
+    <div itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+      <span itemprop="name">Beispielmarke</span>
+    </div>
+    <meta itemprop="name" content="Beispielprodukt">
+  </div>
+  <div itemscope itemtype="https://schema.org/Article">
+    <h2 itemprop="name headline">Beispielartikel</h2>
+  </div>
+</body>
+</html>

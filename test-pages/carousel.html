@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Test: Karussells</title>
+  <!-- Typical carousel techniques with neutral class names: detection must not depend on library names. -->
+  <style>
+    body { margin: 0; font-family: sans-serif; }
+    .frame { overflow: hidden; width: 600px; }
+    .strip { display: flex; }
+    .strip > .item { flex: 0 0 600px; }
+    .stack > .item { display: none; }
+    .stack > .item.current { display: block; }
+    .swipe { display: flex; overflow-x: auto; width: 600px; scroll-snap-type: x mandatory; }
+    .swipe > .item { flex: 0 0 600px; }
+    .layers { position: relative; height: 80px; }
+    .layers > .item { position: absolute; inset: 0; visibility: hidden; }
+    .layers > .item.current { visibility: visible; }
+    .scroller { overflow-y: auto; height: 60px; }
+    .offscreen { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <h1>Karussells</h1>
+
+  <!-- Slides moved sideways inside a clipping frame -->
+  <div class="frame"><div class="strip">
+    <div class="item"><h2>Verschoben aktiv</h2></div>
+    <div class="item"><h2>Verschoben rechts</h2></div>
+    <div class="item"><h2>Verschoben weit rechts</h2></div>
+  </div></div>
+
+  <!-- Inactive slides with display: none -->
+  <div class="stack">
+    <div class="item current"><h2>Gestapelt aktiv</h2></div>
+    <div class="item"><h2>Gestapelt inaktiv</h2></div>
+  </div>
+
+  <!-- Swipe strip with scroll snapping -->
+  <div class="swipe">
+    <div class="item"><h2>Wischen aktiv</h2></div>
+    <div class="item"><h2>Wischen rechts</h2></div>
+  </div>
+
+  <!-- Inactive slides with visibility: hidden -->
+  <div class="layers">
+    <div class="item current"><h2>Ebene aktiv</h2></div>
+    <div class="item"><h2>Ebene inaktiv</h2></div>
+  </div>
+
+  <!-- WAI-ARIA carousel pattern -->
+  <section aria-roledescription="carousel">
+    <div role="group" aria-roledescription="slide"><h2>ARIA aktiv</h2></div>
+    <div role="group" aria-roledescription="slide" hidden><h2>ARIA inaktiv</h2></div>
+  </section>
+
+  <!-- Not a carousel: vertical scrolling stays visible -->
+  <div class="scroller">
+    <p>Zeile</p><p>Zeile</p><p>Zeile</p>
+    <h2>Unten im Scrollbereich</h2>
+  </div>
+
+  <!-- Really hidden: must stay "hidden" -->
+  <h2 class="offscreen">Weit links außerhalb</h2>
+  <div style="display:none"><h2>Wirklich versteckt</h2></div>
+  <div class="item" style="display:none"><h2>Verstecktes Element ohne sichtbares Gegenstück</h2></div>
+</body>
+</html>

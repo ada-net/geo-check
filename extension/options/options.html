@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="ui_settingsTitle"></title>
+  <link rel="stylesheet" href="../sidepanel/sidepanel.css">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <main class="options">
+    <h1 data-i18n="ui_settingsTitle"></h1>
+    <p class="explain" data-i18n="ui_settingsIntro"></p>
+
+    <p id="list-message" class="message" role="status" hidden></p>
+    <div id="provider-list" class="provider-list"></div>
+    <p id="empty-providers" class="hint" data-i18n="ui_noProviders" hidden></p>
+    <button id="add-provider" type="button" data-i18n="ui_addProvider"></button>
+
+    <form id="provider-form" class="card" hidden>
+      <h2 id="form-title"></h2>
+      <label class="field"><span data-i18n="ui_fieldType"></span><select id="f-type"></select></label>
+      <label class="field"><span data-i18n="ui_fieldName"></span><input id="f-name" type="text" maxlength="60"></label>
+      <label class="field">
+        <span data-i18n="ui_fieldUrl"></span>
+        <input id="f-url" type="url" spellcheck="false">
+        <span id="f-url-hint" class="explain" role="status"></span>
+      </label>
+      <label class="field">
+        <span data-i18n="ui_fieldKey"></span>
+        <input id="f-key" type="password" autocomplete="off" spellcheck="false">
+        <span id="f-key-hint" class="explain"></span>
+      </label>
+      <p class="explain key-explain" data-i18n="ui_keyNotStored"></p>
+      <div class="form-row">
+        <button id="f-test" type="button" data-i18n="ui_testConnection"></button>
+        <span id="f-test-result" class="status-line" role="status"></span>
+      </div>
+      <label class="field">
+        <span data-i18n="ui_fieldModel"></span>
+        <input id="f-model" type="text" list="f-models" spellcheck="false">
+        <datalist id="f-models"></datalist>
+      </label>
+      <div class="form-row">
+        <button id="f-save" type="submit" class="save" data-i18n="ui_save"></button>
+        <button id="f-cancel" type="button" data-i18n="ui_cancel"></button>
+      </div>
+      <p id="f-message" class="message" role="status" hidden></p>
+    </form>
+
+    <p class="card privacy" data-i18n="ui_settingsPrivacy"></p>
+  </main>
+</body>
+</html>

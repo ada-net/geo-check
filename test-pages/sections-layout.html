@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Aufbau: Karten, Grafik, Links</title>
+  <style>
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .fest { position: fixed; bottom: 0; left: 0; }
+  </style>
+</head>
+<body>
+  <!-- Invented page: layout that must not turn into text fragments when it is read. -->
+  <a class="sr-only" href="#inhalt">Zum Inhalt springen</a>
+  <main id="inhalt">
+    <h1>Fahrradkurse in Musterstadt</h1>
+    <p>Beispielrad bietet Kurse an. <a href="/kurse.html">Mehr zu den Kursen</a></p>
+    <a href="/buchen.html">Kurs buchen<span class="sr-only"> (neuer Tab)</span><span aria-hidden="true">→</span></a>
+    <p aria-hidden="true"><span>wie viel Erfahrung du hast</span></p>
+    <ul>
+      <li><h2>Grundkurs</h2><p><span class="sr-only">Für wen: </span>alle ab 12 Jahren</p><p>zwei Stunden auf dem Übungsplatz</p></li>
+    </ul>
+    <h2>Das bringst du mit</h2>
+    <ul><li>Helm</li><li><p>Fahrrad</p><p>gern auch geliehen</p></li></ul>
+    <button type="button">Liste drucken</button>
+    <div aria-hidden="true" style="display:none" id="mehr">Zugeklappter Zusatz</div>
+    <button type="button" aria-expanded="false" aria-controls="mehr">Mehr</button>
+    <aside><p>Beispielrad verleiht auch Räder.</p></aside>
+  </main>
+  <div class="fest"><h2>Cookies</h2><p>Wir setzen Cookies ein.</p></div>
+  <div role="dialog"><p>Newsletter bestellen</p></div>
+</body>
+</html>
