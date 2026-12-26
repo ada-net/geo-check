@@ -52,7 +52,7 @@ You need Chrome 116 or newer.
 The checks above work without AI and without a key. For the AI section check, set up one or more providers in the settings (gear icon in the side panel):
 
 - **Claude, OpenAI, Gemini, Mistral:** with your own API key from the provider. The provider charges you for the requests.
-- **Ollama / own server:** a local model, e.g. Ollama at `http://localhost:11434/v1`, or another server with an OpenAI-compatible API. If the model runs on your computer, the content does not leave it. For a server on another device, the settings warn you if the connection is not encrypted (`http://`). Ollama only accepts requests from extensions if the environment variable `OLLAMA_ORIGINS` allows them, e.g. `OLLAMA_ORIGINS=chrome-extension://*`.
+- **Ollama / own server:** a local model, e.g. Ollama at `http://localhost:11434/v1`, or another server with an OpenAI-compatible API. If the model runs on your computer, the content does not leave it. For a server on another device, the settings warn you if the connection is not encrypted (`http://`). Ollama only accepts requests from extensions if the environment variable `OLLAMA_ORIGINS` allows them: `OLLAMA_ORIGINS=chrome-extension://<extension ID>`. The ID is shown at `chrome://extensions` and in the error message of GEO-Check. Do not use `chrome-extension://*`: it would open Ollama to every extension you have installed.
 
 "Test connection" loads the provider's list of models. In the side panel you choose the provider for each request, so you can compare models.
 
@@ -60,7 +60,7 @@ The checks above work without AI and without a key. For the AI section check, se
 
 **Keys:** GEO-Check does not store your key permanently. It only stays in memory and is gone as soon as you close Chrome or reload the extension; then you enter it again. It is best kept in a password manager. Deleting a provider removes both the entry and the key. A key only counts for the address you entered it for; if you change the address, the key is deleted when you save. Web pages and the scripts GEO-Check runs in web pages have no access to the key. If an older version stored a key permanently, GEO-Check deletes it at the next start.
 
-**Permissions:** When you set up a provider, Chrome asks once whether GEO-Check may contact its address. The installation itself shows no warning. When you delete the last provider of an address, the extension gives the permission back.
+**Permissions:** When you set up a provider, Chrome asks once whether GEO-Check may contact its address. The installation itself shows no warning. When you delete the last provider of an address or change its address, the extension gives the permission back.
 
 **Security:** For the AI, the page content is only material, not an instruction. Answers are checked and only shown as text: quotes must appear on the page, and numbers in suggestions that do not appear there get a warning.
 

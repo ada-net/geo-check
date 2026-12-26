@@ -157,21 +157,27 @@ async function save(event) {
   const key = await formKey(provider);
   if (PROVIDER_TYPES[provider.type].needsKey && !key) { setStatus(note, t('ui_keyRequired'), 'fail'); return; }
   if (!provider.model) { setStatus(note, t('ui_modelRequired'), 'fail'); return; }
+  const before = provider.id ? await settings.getProvider(provider.id) : null;
   const saved = await settings.saveProvider(provider);
   await settings.setKey(saved.id, key);
+  if (before) await releaseUnusedOrigin(before);
   editingId = null;
   form.hidden = true;
   await renderList();
   setStatus($('list-message'), granted ? t('ui_saved') : t('ui_permissionDenied'), granted ? 'ok' : 'fail');
 }
 
-// Deleting also gives back the host permission when no other provider uses the same origin.
-async function removeProvider(provider) {
-  if (!confirm(t('ui_confirmDelete', [provider.name]))) return;
-  await settings.deleteProvider(provider.id);
+// Gives back the host permission of a deleted or changed provider when no provider uses its origin any more.
+async function releaseUnusedOrigin(provider) {
   const origin = originPattern(baseUrlFor(provider));
   const stillUsed = (await settings.listProviders()).some((other) => originPattern(baseUrlFor(other)) === origin);
   if (!stillUsed) await chrome.permissions.remove({ origins: [origin] }).catch(() => {});
+}
+
+async function removeProvider(provider) {
+  if (!confirm(t('ui_confirmDelete', [provider.name]))) return;
+  await settings.deleteProvider(provider.id);
+  await releaseUnusedOrigin(provider);
   if (editingId === provider.id) { editingId = null; form.hidden = true; }
   await renderList();
 }

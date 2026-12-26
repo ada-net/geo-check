@@ -133,7 +133,7 @@
   "ui_aiErr_noPermission": { "message": "GEO-Check is not yet allowed to contact $1." },
   "ui_aiErr_noKey": { "message": "Please enter the key for this provider. It is not stored and is gone after Chrome restarts." },
   "ui_aiErr_badKey": { "message": "Invalid key. Please check it in the settings." },
-  "ui_aiErr_originRejected": { "message": "The server rejects requests from the extension. For Ollama: set the environment variable OLLAMA_ORIGINS to chrome-extension://* and restart Ollama." },
+  "ui_aiErr_originRejected": { "message": "The server rejects requests from the extension. For Ollama: set the environment variable OLLAMA_ORIGINS to $1 and restart Ollama." },
   "ui_aiErr_limit": { "message": "Limit or credit at the provider reached." },
   "ui_aiErr_unreachable": { "message": "$1 cannot be reached. Is the service running and is the address correct?" },
   "ui_aiErr_timeout": { "message": "No answer after 5 minutes." },

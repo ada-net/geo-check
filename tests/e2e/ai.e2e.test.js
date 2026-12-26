@@ -190,7 +190,11 @@ test('section check: errors are explained and nothing counts as ok', async () =>
       await panel.click('.ai-run');
       await panel.waitForSelector('.ai-error:not([hidden])');
       await finished(panel);
-      assert.equal(await panel.textContent('.ai-error p'), await message(panel, key));
+      // For Ollama the message names exactly this extension, not all extensions.
+      const params = key === 'ui_aiErr_originRejected' ? [`chrome-extension://${browser.extensionId}`] : [];
+      const shown = await panel.textContent('.ai-error p');
+      assert.equal(shown, await message(panel, key, params));
+      if (params.length) assert.ok(shown.includes(params[0]));
       assert.equal(await panel.$('.ai-ok'), null);
       assert.equal(await panel.$('.ai-allgood'), null);
     });
@@ -272,8 +276,15 @@ test('settings: an entered key is never sent to another address and is deleted w
     await page.waitForSelector('#f-test-result.ok');
     assert.equal(ai.requests.at(-1).path, '/v1/models');
     assert.equal(ai.requests.at(-1).headers.authorization, undefined);
+    await page.evaluate(() => {
+      globalThis.removed = [];
+      chrome.permissions.remove = async ({ origins }) => { globalThis.removed.push(...origins); return true; };
+    });
     await page.click('#f-save');
     await page.waitForSelector('#provider-form', { state: 'hidden' });
+    // The permission for the address that is no longer used is given back.
+    await page.waitForSelector('#list-message:not([hidden])');
+    assert.deepEqual(await page.evaluate(() => globalThis.removed), ['https://api.mistral.ai/*']);
     const after = await page.evaluate(() => chrome.storage.local.get(null));
     assert.equal(after.aiProviders[0].baseUrl, ai.url);
     const session = await page.evaluate(() => chrome.storage.session.get(null));

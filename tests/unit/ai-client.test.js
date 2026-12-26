@@ -70,6 +70,13 @@ test('a provider without model or with an unknown type is refused before any req
   assert.equal(called, false);
 });
 
+test('no cookies travel with AI requests, not even those of the provider itself', async () => {
+  const sent = [];
+  const client = createAiClient({ fetch: async (url, init) => { sent.push(init.credentials); return new Response('{"data":[]}'); } });
+  await client.listModels({ type: 'ollama', name: 'Test', baseUrl: 'http://127.0.0.1:1', model: 'm' }, 'k');
+  assert.deepEqual(sent, ['omit']);
+});
+
 test('redirects are not followed: neither key nor page text reach another address', async () => {
   const { createServer } = await import('node:http');
   const listen = (handler) => new Promise((resolve) => {

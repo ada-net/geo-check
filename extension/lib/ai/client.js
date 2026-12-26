@@ -30,8 +30,9 @@ export function createAiClient({ fetch: fetchImpl = (...args) => globalThis.fetc
     try {
       let response;
       try {
-        // No redirects: key and page text only go to the address the user allowed.
-        response = await fetchImpl(url, { ...init, redirect: 'error', signal: controller.signal });
+        // No redirects: key and page text only go to the address the user allowed. No cookies: Chrome would
+        // otherwise add those of the provider's website, e.g. of the user's login there.
+        response = await fetchImpl(url, { ...init, redirect: 'error', credentials: 'omit', signal: controller.signal });
       } catch {
         throw failure('unreachable');
       }

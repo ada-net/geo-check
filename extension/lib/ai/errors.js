@@ -40,6 +40,8 @@ export function errorMessage(t, error, provider) {
   // Functions, so only the needed value is computed (an incomplete address must not break other messages).
   const params = {
     noPermission: () => [new URL(baseUrlFor(provider)).origin],
+    // Only this extension: "chrome-extension://*" would open Ollama to every installed extension.
+    originRejected: () => [`chrome-extension://${globalThis.chrome?.runtime?.id ?? ''}`],
     unreachable: () => [provider.name],
     server: () => [String(error?.status ?? '–')],
   }[code]?.() ?? [];

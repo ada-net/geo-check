@@ -133,7 +133,7 @@
   "ui_aiErr_noPermission": { "message": "GEO-Check darf $1 noch nicht ansprechen." },
   "ui_aiErr_noKey": { "message": "Bitte den Schlüssel für diesen Anbieter eingeben. Er wird nicht gespeichert und ist nach einem Neustart von Chrome weg." },
   "ui_aiErr_badKey": { "message": "Schlüssel ungültig. Bitte in den Einstellungen prüfen." },
-  "ui_aiErr_originRejected": { "message": "Der Server lehnt Anfragen der Erweiterung ab. Bei Ollama: die Umgebungsvariable OLLAMA_ORIGINS auf chrome-extension://* setzen und Ollama neu starten." },
+  "ui_aiErr_originRejected": { "message": "Der Server lehnt Anfragen der Erweiterung ab. Bei Ollama: die Umgebungsvariable OLLAMA_ORIGINS auf $1 setzen und Ollama neu starten." },
   "ui_aiErr_limit": { "message": "Limit oder Guthaben beim Anbieter erreicht." },
   "ui_aiErr_unreachable": { "message": "$1 ist nicht erreichbar. Läuft der Dienst, und stimmt die Adresse?" },
   "ui_aiErr_timeout": { "message": "Keine Antwort nach 5 Minuten." },
